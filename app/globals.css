@@ -1,0 +1,120 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --color-background: #f7f3ee;
+  --color-background-alt: #efe7dd;
+  --color-background-deep: #e8ded2;
+  --color-text-primary: #2f2925;
+  --color-text-secondary: #5f554e;
+  --color-accent: #c8a96a;
+  --color-accent-hover: #b89455;
+  --color-border-soft: #ded3c7;
+  --color-overlay: rgba(24, 17, 12, 0.48);
+  --color-shadow: rgba(59, 42, 18, 0.14);
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    radial-gradient(circle at top, rgba(214, 186, 131, 0.24), transparent 32%),
+    linear-gradient(180deg, #fbf8f4 0%, var(--color-background) 42%, #f3ece4 100%);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(200, 169, 106, 0.28);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.section-shell {
+  position: relative;
+  overflow: clip;
+}
+
+.soft-card {
+  border: 1px solid rgba(222, 211, 199, 0.7);
+  background: linear-gradient(180deg, rgba(255, 251, 247, 0.78), rgba(245, 237, 227, 0.88));
+  box-shadow: 0 24px 60px -36px var(--color-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.hero-glow {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.drift-image {
+  transform: scale(1.04);
+}
+
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 900ms ease,
+    transform 900ms ease;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-6px, -4px, 0);
+  }
+
+  to {
+    transform: translate3d(6px, 6px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-ready,
+  .drift-image {
+    opacity: 1;
+    transform: none;
+  }
+}
